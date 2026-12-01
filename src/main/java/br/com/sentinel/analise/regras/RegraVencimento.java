@@ -30,14 +30,14 @@ public class RegraVencimento implements Regra<Boleto> {
                     Nivel.MEDIO,
                     "Boleto vencido há " + (-dias) + " dia(s)",
                     "Golpistas costumam reaproveitar boletos antigos. "
-                            + "Peça a 2ª via direto no site ou app de quem cobrou."));
+                            + "Peça a 2ª via direto no site ou app de quem cobrou.", 5));
         }
 
         if (dias > LIMITE_DIAS_FUTURO) {
             return List.of(new Alerta(
                     Nivel.MEDIO,
                     "Vencimento muito distante (" + Formatador.data(boleto.vencimento()) + ")",
-                    "Mais de 1 ano no futuro é incomum e pode indicar que o código foi alterado."));
+                    "Mais de 1 ano no futuro é incomum e pode indicar que o código foi alterado.", 5));
         }
 
         return List.of();

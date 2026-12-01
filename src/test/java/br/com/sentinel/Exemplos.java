@@ -71,6 +71,33 @@ public final class Exemplos {
     /** Segmento 0 (não existe). */
     public static final String SEGMENTO_INVALIDO_LINHA = "806800000010875200480007000000012344567890123456";
 
+    // ----------------------------------------------------- Pix copia e cola
+    // Gerados num script separado (jshell), com outra implementação do CRC.
+
+    /** Exemplo oficial do Manual de Padrões para Iniciação do Pix (Banco Central). CRC = 1D3D. */
+    public static final String PIX_MANUAL_BCB = "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
+            + "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D";
+
+    /** Loja Exemplo Ltda, chave aleatória, R$ 250,00. Tudo certo. */
+    public static final String PIX_VALIDO = "00020126580014br.gov.bcb.pix01367d9f0335-8dcc-4054-9bf9-0c8b5a8e5b21"
+            + "5204000053039865406250.005802BR5917LOJA EXEMPLO LTDA6006PALMAS62130509PEDIDO1236304405E";
+
+    /** O válido com o valor mudado à mão para R$ 950,00, sem recalcular o CRC. */
+    public static final String PIX_ALTERADO = "00020126580014br.gov.bcb.pix01367d9f0335-8dcc-4054-9bf9-0c8b5a8e5b21"
+            + "5204000053039865406950.005802BR5917LOJA EXEMPLO LTDA6006PALMAS62130509PEDIDO1236304405E";
+
+    /** Golpe do Pix trocado: código perfeito, mas vai para uma pessoa e não para a loja. */
+    public static final String PIX_TROCADO = "00020126440014br.gov.bcb.pix0122pagamentos@example.com"
+            + "5204000053039865406250.005802BR5914MARCOS P SOUZA6009SAO PAULO62130509PEDIDO12363048FEC";
+
+    /** Pix dinâmico (só tem o endereço da cobrança, sem chave nem valor). */
+    public static final String PIX_DINAMICO = "00020101021226570014br.gov.bcb.pix2535pix.example.com/qr/v2/cobv/9d36b84f"
+            + "5204000053039865802BR5917LOJA EXEMPLO LTDA6006PALMAS62070503***6304D7FB";
+
+    /** Chave com formato de CPF, mas dígitos verificadores errados (123.456.789-00). */
+    public static final String PIX_CPF_INVALIDO = "00020126330014br.gov.bcb.pix011112345678900"
+            + "520400005303986540580.005802BR5913FULANO DE TAL6006PALMAS62070503***6304E682";
+
     private Exemplos() {
     }
 }

@@ -20,6 +20,7 @@ import java.util.Map;
  * <pre>
  * sentinel CODIGO [--valor 250,00] [--banco 341] [--vencimento 10/12/2026] [--hoje 2026-11-15]
  * sentinel CONTA  [--valor 187,52] [--tipo energia] [--empresa 0048]
+ * sentinel PIX    [--valor 250,00] [--recebedor "Loja Exemplo"]
  * sentinel --web [--porta 8080]
  * </pre>
  */
@@ -41,6 +42,7 @@ public record Argumentos(String codigo, DadosEsperados esperado, LocalDate hoje,
         LocalDate vencimento = null;
         Segmento tipo = null;
         String empresa = null;
+        String recebedor = null;
         LocalDate hoje = HorarioBrasil.hoje();
         boolean ajuda = false;
         boolean web = false;
@@ -56,6 +58,7 @@ public record Argumentos(String codigo, DadosEsperados esperado, LocalDate hoje,
                 case "--vencimento" -> vencimento = lerData(proximo(args, ++i, arg));
                 case "--tipo" -> tipo = lerTipo(proximo(args, ++i, arg));
                 case "--empresa" -> empresa = lerEmpresa(proximo(args, ++i, arg));
+                case "--recebedor" -> recebedor = lerBeneficiario(proximo(args, ++i, arg));
                 case "--hoje" -> hoje = lerData(proximo(args, ++i, arg));
                 case "--web" -> web = true;
                 case "--porta" -> porta = lerPorta(proximo(args, ++i, arg));
@@ -69,7 +72,7 @@ public record Argumentos(String codigo, DadosEsperados esperado, LocalDate hoje,
             }
         }
 
-        DadosEsperados esperado = new DadosEsperados(valor, banco, vencimento, tipo, empresa);
+        DadosEsperados esperado = new DadosEsperados(valor, banco, vencimento, tipo, empresa, recebedor);
         return new Argumentos(codigo, esperado, hoje, ajuda, web, porta);
     }
 
@@ -137,6 +140,17 @@ public record Argumentos(String codigo, DadosEsperados esperado, LocalDate hoje,
         if (!t.matches("\\d{4}|\\d{8}")) {
             throw new EntradaInvalidaException("Empresa inválida: " + limitar(texto)
                     + " (são 4 dígitos, ou os 8 primeiros do CNPJ)");
+        }
+        return t;
+    }
+
+    /** Nome de quem deveria receber o Pix: letras, números e pontuação simples, até 60 caracteres. */
+    public static String lerBeneficiario(String texto) {
+        String t = texto.strip().replaceAll("\\s+", " ");
+
+        if (t.length() > 60 || !t.matches("[\\p{L}\\p{N} &.,'/-]+")) {
+            throw new EntradaInvalidaException("Nome do recebedor inválido: " + limitar(texto)
+                    + " (use só letras e números, até 60 caracteres)");
         }
         return t;
     }

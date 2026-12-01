@@ -46,7 +46,7 @@ public class RegraDigitosDosCampos implements Regra<Boleto> {
                     "Dígito do campo " + campo + " não confere",
                     "O campo " + campo + " termina em " + informado + ", mas a conta dá " + esperado
                             + ". Pode ser erro de digitação ou linha adulterada. "
-                            + "Digite de novo com calma; se continuar, não pague."));
+                            + "Digite de novo com calma; se continuar, não pague.", campo));
         }
     }
 }

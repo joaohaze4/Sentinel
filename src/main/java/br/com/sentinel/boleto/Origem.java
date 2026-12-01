@@ -6,5 +6,8 @@ public enum Origem {
     LINHA_DIGITAVEL,
 
     /** 44 dígitos, o que o leitor de código de barras captura. */
-    CODIGO_DE_BARRAS
+    CODIGO_DE_BARRAS,
+
+    /** O texto "Pix copia e cola" (o mesmo que vira QR Code). */
+    PIX_COPIA_E_COLA
 }

@@ -31,6 +31,6 @@ public class RegraContaDigitoGeral implements Regra<ContaDeConsumo> {
                 Nivel.ALTO,
                 "Dígito verificador geral não confere",
                 "O código informa " + conta.digitoGeral() + ", mas a conta dá " + calculado
-                        + ". Algum número foi digitado errado ou alterado."));
+                        + ". Algum número foi digitado errado ou alterado.", 1));
     }
 }

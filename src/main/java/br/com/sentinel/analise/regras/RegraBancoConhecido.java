@@ -23,6 +23,6 @@ public class RegraBancoConhecido implements Regra<Boleto> {
                 Nivel.MEDIO,
                 "Banco " + boleto.codigoBanco() + " não reconhecido",
                 "Pode ser um banco pequeno ou cooperativa fora da lista do Sentinel, "
-                        + "mas também pode ser um código inventado. Confira o banco impresso no boleto."));
+                        + "mas também pode ser um código inventado. Confira o banco impresso no boleto.", 1));
     }
 }
