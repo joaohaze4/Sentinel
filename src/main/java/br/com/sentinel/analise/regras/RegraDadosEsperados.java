@@ -31,7 +31,7 @@ public class RegraDadosEsperados implements Regra<Boleto> {
                     Nivel.ALTO,
                     "Valor diferente do esperado",
                     "Você esperava pagar " + Formatador.moeda(esperado.valor())
-                            + ", mas o boleto cobra " + Formatador.moeda(boleto.valor()) + "."));
+                            + ", mas o boleto cobra " + Formatador.moeda(boleto.valor()) + ".", 5));
         }
 
         if (esperado.codigoBanco() != null && !esperado.codigoBanco().equals(boleto.codigoBanco())) {
@@ -40,7 +40,7 @@ public class RegraDadosEsperados implements Regra<Boleto> {
                     "Banco diferente do esperado",
                     "O pagamento vai para o banco " + Bancos.descricao(boleto.codigoBanco())
                             + ", mas você esperava " + Bancos.descricao(esperado.codigoBanco())
-                            + ". É o golpe mais comum: trocar o código de barras para desviar o dinheiro."));
+                            + ". É o golpe mais comum: trocar o código de barras para desviar o dinheiro.", 1));
         }
 
         if (esperado.vencimento() != null && !esperado.vencimento().equals(boleto.vencimento())) {
@@ -49,7 +49,7 @@ public class RegraDadosEsperados implements Regra<Boleto> {
                     Nivel.MEDIO,
                     "Vencimento diferente do esperado",
                     "Você esperava " + Formatador.data(esperado.vencimento())
-                            + ", mas o boleto diz " + noBoleto + "."));
+                            + ", mas o boleto diz " + noBoleto + ".", 5));
         }
 
         return alertas;

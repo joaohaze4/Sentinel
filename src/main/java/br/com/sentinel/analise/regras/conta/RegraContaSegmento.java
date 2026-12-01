@@ -23,7 +23,7 @@ public class RegraContaSegmento implements Regra<ContaDeConsumo> {
                     Nivel.ALTO,
                     "Segmento " + conta.codigoSegmento() + " não existe",
                     "A 2ª posição diz o tipo de conta (3 = energia, 2 = água...). "
-                            + "O código " + conta.codigoSegmento() + " não é usado pelos bancos."));
+                            + "O código " + conta.codigoSegmento() + " não é usado pelos bancos.", 1));
         }
 
         if (segmento.get() == Segmento.USO_DO_BANCO) {
@@ -31,7 +31,7 @@ public class RegraContaSegmento implements Regra<ContaDeConsumo> {
                     Nivel.MEDIO,
                     "Segmento de uso exclusivo do banco",
                     "Esse código é reservado para uso interno dos bancos e não deveria aparecer "
-                            + "numa conta enviada para você. Confira com quem cobrou."));
+                            + "numa conta enviada para você. Confira com quem cobrou.", 1));
         }
 
         return List.of();

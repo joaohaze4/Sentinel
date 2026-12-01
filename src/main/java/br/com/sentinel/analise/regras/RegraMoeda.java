@@ -21,6 +21,6 @@ public class RegraMoeda implements Regra<Boleto> {
         return List.of(new Alerta(
                 Nivel.ALTO,
                 "Código de moeda inválido",
-                "Boletos em real usam o código 9 na 4ª posição, mas aqui está " + boleto.moeda() + "."));
+                "Boletos em real usam o código 9 na 4ª posição, mas aqui está " + boleto.moeda() + ".", 1));
     }
 }

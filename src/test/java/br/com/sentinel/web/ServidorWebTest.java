@@ -12,6 +12,7 @@ import java.net.http.HttpResponse;
 
 import static br.com.sentinel.Exemplos.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Sobe o servidor de verdade numa porta livre e faz requisições HTTP nele. */
@@ -69,6 +70,32 @@ class ServidorWebTest {
         assertEquals(200, r.statusCode());
         assertTrue(r.body().contains("\"classificacao\":\"ALTO_RISCO\""));
         assertTrue(r.body().contains("Banco diferente do esperado"));
+    }
+
+    @Test
+    void analisaPixEMostraORecebedor() throws Exception {
+        String codigo = java.net.URLEncoder.encode(PIX_TROCADO, java.nio.charset.StandardCharsets.UTF_8);
+        HttpResponse<String> r = post("/api/analisar", "codigo=" + codigo + "&beneficiario=Loja+Exemplo");
+
+        assertEquals(200, r.statusCode());
+        assertTrue(r.body().contains("\"tipo\":\"PIX\""));
+        assertTrue(r.body().contains("\"nome\":\"MARCOS P SOUZA\""));
+        assertTrue(r.body().contains("\"tipoChave\":\"EMAIL\""));
+        assertTrue(r.body().contains("Recebedor diferente do esperado"));
+    }
+
+    @Test
+    void alertaDizQualTrechoDaLinha() throws Exception {
+        HttpResponse<String> r = post("/api/analisar", "codigo=" + ADULTERADO_LINHA);
+        assertTrue(r.body().contains("\"trecho\":2"));
+    }
+
+    @Test
+    void beneficiarioComHtmlDa400() throws Exception {
+        HttpResponse<String> r = post("/api/analisar",
+                "codigo=" + VALIDO_LINHA + "&beneficiario=%3Cscript%3Ealert(1)%3C%2Fscript%3E");
+        assertEquals(400, r.statusCode());
+        assertFalse(r.body().contains("<script>"));
     }
 
     @Test

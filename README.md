@@ -111,7 +111,24 @@ Alertas:
 | Valor em moeda de referência | 🔵 Baixo | O valor não está em reais; confira na conta |
 | Sem valor no código | 🔵 Baixo | O valor é digitado na hora |
 
+**Pix copia e cola** (começa com `000201`). Diferente do boleto, o Pix traz o **nome de quem recebe** dentro do código, então o Sentinel mostra "este Pix vai para FULANO" antes do pagamento:
+
+| Verificação | Nível | Por quê |
+|---|---|---|
+| CRC (os 4 últimos caracteres) não confere | 🔴 Alto | Alguém mexeu no nome, na chave ou no valor depois de gerar o código |
+| Recebedor diferente do esperado | 🔴 Alto | Golpe do Pix trocado: "a loja" manda um Pix que vai para uma pessoa |
+| Valor diferente do esperado | 🔴 Alto | Cobrança a mais |
+| Chave CPF/CNPJ com dígito errado | 🔴 Alto | Nenhum banco cadastraria essa chave |
+| Sem a marca `br.gov.bcb.pix`, sem destino ou moeda ≠ real | 🔴 Alto | Não é um Pix de verdade |
+| Chave em formato estranho / país ≠ BR | 🟡 Médio | Fora do padrão do Pix |
+| Pix dinâmico | 🔵 Baixo | Nome e valor finais vêm da internet na hora de pagar |
+| Sem valor no código | 🔵 Baixo | O valor é digitado na hora |
+
+A comparação do nome é tolerante (sem acento, ignora "Ltda", aceita nome cortado em 25 letras), para não acusar à toa.
+
 O resultado final é decidido pelo alerta **mais grave**: `SEM ALERTAS`, `BAIXO RISCO`, `ATENÇÃO` ou `ALTO RISCO`.
+
+Na interface web, a linha digitável aparece **em pedaços**, e o pedaço com problema fica pintado de vermelho (ou amarelo). Passar o mouse num alerta acende o pedaço a que ele se refere.
 
 Além dos alertas, o resultado pode trazer **observações** (ℹ), que não contam como risco: por exemplo, quando você informa banco ou vencimento numa conta de consumo (que não tem esses dados no código), o Sentinel avisa que eles foram ignorados, em vez de deixar você achar que foram conferidos.
 
@@ -315,7 +332,7 @@ O que **não** está coberto: ataques grandes e distribuídos (DDoS) exigem prot
 
 ## Limitações (importante)
 
-- O Sentinel confere **só os números**. Ele **não** sabe quem é o beneficiário (nome/CNPJ): essa informação fica no registro do banco. **Antes de pagar, confira o beneficiário no app do seu banco.**
+- No boleto e na conta, o Sentinel confere **só os números**. Ele **não** sabe quem é o beneficiário (nome/CNPJ): essa informação fica no registro do banco. **Antes de pagar, confira o beneficiário no app do seu banco.** (No Pix o nome vem no código, mas no Pix dinâmico o nome final só aparece na hora de pagar.)
 - Sem os dados esperados (`--banco`, `--valor`, `--tipo`, `--empresa`), um boleto ou conta falsos **bem feitos** passam sem alertas. Eles são matematicamente válidos.
 - Contas de consumo não trazem vencimento nem banco no código, então não dá para conferir isso nelas.
 - O código da empresa da conta de consumo aparece como número: não existe uma lista pública oficial ligando esses códigos aos nomes das empresas.
@@ -360,6 +377,8 @@ Só a soma das três camadas dá segurança. O Sentinel cobre a primeira e lembr
 
 - [x] Contas de consumo e tributos (padrão de arrecadação, 48 dígitos)
 - [x] "Hoje" no horário de Brasília (correção de fuso no servidor)
+- [x] Pix copia e cola: CRC, chave e nome do recebedor
+- [x] Interface: linha digitável em pedaços com o erro destacado e pontuação animada
 - [ ] Ler o boleto a partir do PDF
 - [ ] Lista completa de bancos (tabela do Banco Central)
 - [ ] Cadastro de fornecedores com CNPJ esperado

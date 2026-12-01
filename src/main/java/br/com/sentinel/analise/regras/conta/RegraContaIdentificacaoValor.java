@@ -19,7 +19,7 @@ public class RegraContaIdentificacaoValor implements Regra<ContaDeConsumo> {
                     Nivel.ALTO,
                     "Código de valor inválido",
                     "A 3ª posição de uma conta de consumo deve ser 6, 7, 8 ou 9, mas aqui está "
-                            + conta.identificacaoValor() + ". Esse código não segue o padrão dos bancos."));
+                            + conta.identificacaoValor() + ". Esse código não segue o padrão dos bancos.", 1));
         }
 
         if (!conta.valorEmReais()) {
@@ -27,7 +27,7 @@ public class RegraContaIdentificacaoValor implements Regra<ContaDeConsumo> {
                     Nivel.BAIXO,
                     "Valor em moeda de referência",
                     "O valor no código não está em reais: é uma quantidade de índice ou moeda de "
-                            + "referência. Confira na conta quanto isso dá em reais."));
+                            + "referência. Confira na conta quanto isso dá em reais.", 1));
         }
 
         return List.of();

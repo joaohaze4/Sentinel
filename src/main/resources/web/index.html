@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sentinel: confira se um boleto ou conta de consumo é seguro antes de pagar.">
-    <title>Sentinel | Verificador de boletos e contas</title>
+    <meta name="description" content="Sentinel: confira se um boleto, conta de consumo ou Pix é seguro antes de pagar.">
+    <title>Sentinel | Verificador de boletos, contas e Pix</title>
     <link rel="stylesheet" href="/estilo.css">
     <!-- defer: o script roda depois que a página carregou -->
     <script src="/app.js" defer></script>
@@ -16,7 +16,7 @@
     <header class="topo">
         <p class="rotulo">&lt;SENTINEL / ANTIFRAUDE&gt;</p>
         <h1><span class="escudo" aria-hidden="true">🛡️</span> Sentinel</h1>
-        <p class="sub">Confira o boleto ou a conta <strong>antes</strong> de pagar.</p>
+        <p class="sub">Confira o boleto, a conta ou o Pix <strong>antes</strong> de pagar.</p>
     </header>
 
     <!-- ===================== FORMULÁRIO ===================== -->
@@ -26,9 +26,9 @@
         <form id="formulario" novalidate>
 
             <label class="campo" for="codigo">
-                Linha digitável ou código de barras
-                <small class="dica">boleto bancário ou conta de luz, água, telefone, imposto...</small>
-                <textarea id="codigo" name="codigo" rows="2" inputmode="numeric" autocomplete="off"
+                Linha digitável, código de barras ou Pix copia e cola
+                <small class="dica">boleto, conta de luz, água, telefone, imposto... ou o código do Pix</small>
+                <textarea id="codigo" name="codigo" rows="3" autocomplete="off"
                           spellcheck="false" placeholder="34191.79001 10435.100473 91020.150008 7 16560000025000"></textarea>
             </label>
 
@@ -67,19 +67,39 @@
                             <option value="EMPRESAS_CNPJ">Carnê / outra empresa</option>
                         </select>
                     </label>
+
+                    <label class="campo campo--largo">
+                        Para quem você ia pagar? <small>(Pix: o nome vem no código e o Sentinel compara)</small>
+                        <input name="beneficiario" maxlength="60" autocomplete="off" placeholder="Loja Exemplo">
+                    </label>
                 </div>
             </details>
 
             <button type="submit" id="botao" class="botao">Analisar</button>
 
             <div class="exemplos">
-                <span>Testar com um exemplo:</span>
-                <button type="button" class="exemplo" data-exemplo="valido">✅ válido</button>
-                <button type="button" class="exemplo" data-exemplo="adulterado">🔴 adulterado</button>
-                <button type="button" class="exemplo" data-exemplo="trocado">🔴 banco trocado</button>
-                <button type="button" class="exemplo" data-exemplo="desconhecido">🟡 banco desconhecido</button>
-                <button type="button" class="exemplo" data-exemplo="luz">💡 conta de luz</button>
-                <button type="button" class="exemplo" data-exemplo="contaFalsa">🔴 conta "de luz" falsa</button>
+                <span class="exemplos__titulo">Testar com um exemplo:</span>
+
+                <div class="exemplos__grupo">
+                    <span class="exemplos__rotulo">Boleto</span>
+                    <button type="button" class="exemplo" data-exemplo="valido">✅ válido</button>
+                    <button type="button" class="exemplo" data-exemplo="adulterado">🔴 adulterado</button>
+                    <button type="button" class="exemplo" data-exemplo="trocado">🔴 banco trocado</button>
+                    <button type="button" class="exemplo" data-exemplo="desconhecido">🟡 banco desconhecido</button>
+                </div>
+
+                <div class="exemplos__grupo">
+                    <span class="exemplos__rotulo">Conta</span>
+                    <button type="button" class="exemplo" data-exemplo="luz">💡 conta de luz</button>
+                    <button type="button" class="exemplo" data-exemplo="contaFalsa">🔴 conta "de luz" falsa</button>
+                </div>
+
+                <div class="exemplos__grupo">
+                    <span class="exemplos__rotulo">Pix</span>
+                    <button type="button" class="exemplo" data-exemplo="pixValido">✅ Pix da loja</button>
+                    <button type="button" class="exemplo" data-exemplo="pixAlterado">🔴 Pix alterado</button>
+                    <button type="button" class="exemplo" data-exemplo="pixTrocado">🔴 Pix trocado</button>
+                </div>
             </div>
         </form>
     </section>

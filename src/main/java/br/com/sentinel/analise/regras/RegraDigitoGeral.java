@@ -31,6 +31,6 @@ public class RegraDigitoGeral implements Regra<Boleto> {
                 Nivel.ALTO,
                 "Dígito verificador geral não confere",
                 "O código informa " + boleto.digitoGeral() + ", mas a conta dá " + calculado
-                        + ". Algum número do boleto foi digitado errado ou alterado."));
+                        + ". Algum número do boleto foi digitado errado ou alterado.", 4));
     }
 }

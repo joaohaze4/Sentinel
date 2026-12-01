@@ -43,7 +43,7 @@ public class RegraContaDadosEsperados implements Regra<ContaDeConsumo> {
                     "Tipo de conta diferente do esperado",
                     "Você disse que é uma conta de " + esperado.segmento().descricao()
                             + ", mas o código é de " + conta.segmento().get().descricao()
-                            + ". Golpistas mandam contas falsas que se passam por contas conhecidas."));
+                            + ". Golpistas mandam contas falsas que se passam por contas conhecidas.", 1));
         }
 
         if (esperado.empresa() != null && !esperado.empresa().equals(conta.empresa())) {
@@ -51,7 +51,7 @@ public class RegraContaDadosEsperados implements Regra<ContaDeConsumo> {
                     Nivel.ALTO,
                     "Empresa diferente da conta anterior",
                     "Na conta anterior a empresa era " + esperado.empresa() + ", mas nesta é "
-                            + conta.empresa() + ". O dinheiro pode estar indo para outra empresa."));
+                            + conta.empresa() + ". O dinheiro pode estar indo para outra empresa.", 2));
         }
 
         return alertas;

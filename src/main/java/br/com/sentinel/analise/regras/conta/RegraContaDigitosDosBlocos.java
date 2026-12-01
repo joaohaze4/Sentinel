@@ -40,7 +40,7 @@ public class RegraContaDigitosDosBlocos implements Regra<ContaDeConsumo> {
                         "Dígito do bloco " + (bloco + 1) + " não confere",
                         "O bloco " + (bloco + 1) + " termina em " + informado + ", mas a conta dá " + calculado
                                 + ". Pode ser erro de digitação ou conta adulterada. "
-                                + "Digite de novo com calma; se continuar, não pague."));
+                                + "Digite de novo com calma; se continuar, não pague.", bloco + 1));
             }
         }
         return alertas;

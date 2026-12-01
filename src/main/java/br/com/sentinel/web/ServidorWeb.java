@@ -158,7 +158,8 @@ public class ServidorWeb {
                     vazio(campos.get("banco")) ? null : Argumentos.lerBanco(campos.get("banco")),
                     vazio(campos.get("vencimento")) ? null : Argumentos.lerData(campos.get("vencimento")),
                     vazio(campos.get("tipo")) ? null : Argumentos.lerTipo(campos.get("tipo")),
-                    vazio(campos.get("empresa")) ? null : Argumentos.lerEmpresa(campos.get("empresa")));
+                    vazio(campos.get("empresa")) ? null : Argumentos.lerEmpresa(campos.get("empresa")),
+                    vazio(campos.get("beneficiario")) ? null : Argumentos.lerBeneficiario(campos.get("beneficiario")));
 
             Documento documento = LeitorDeDocumento.ler(campos.get("codigo"), hoje);
             Resultado resultado = analisador.analisar(documento, esperado, hoje);

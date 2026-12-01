@@ -5,6 +5,7 @@ import br.com.sentinel.analise.Resultado;
 import br.com.sentinel.boleto.Bancos;
 import br.com.sentinel.boleto.Boleto;
 import br.com.sentinel.boleto.ContaDeConsumo;
+import br.com.sentinel.boleto.Pix;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -29,6 +30,8 @@ public final class RelatorioTexto {
             descreverBoleto(sb, b, hoje);
         } else if (resultado.documento() instanceof ContaDeConsumo c) {
             descreverConta(sb, c);
+        } else if (resultado.documento() instanceof Pix p) {
+            descreverPix(sb, p);
         }
 
         sb.append("Resultado       : ").append(resultado.classificacao().name().replace('_', ' '))
@@ -75,6 +78,21 @@ public final class RelatorioTexto {
         sb.append("Empresa         : ").append(descreverEmpresa(c)).append('\n');
         sb.append("Valor           : ").append(descreverValor(c)).append('\n');
         sb.append("Vencimento      : não vem no código (confira na conta)\n\n");
+    }
+
+    private static void descreverPix(StringBuilder sb, Pix p) {
+        sb.append("Tipo            : Pix copia e cola").append(p.dinamico() ? " (dinâmico)" : "").append('\n');
+        sb.append("Vai para        : ").append(p.nome() == null ? "nome não informado" : p.nome());
+        if (p.cidade() != null) {
+            sb.append(" (").append(p.cidade()).append(')');
+        }
+        sb.append('\n');
+        if (p.chave() != null) {
+            sb.append("Chave           : ").append(p.chave())
+                    .append(" (").append(p.tipoChave().descricao()).append(")\n");
+        }
+        sb.append("Valor           : ")
+                .append(p.semValor() ? "não definido no código" : Formatador.moeda(p.valor())).append("\n\n");
     }
 
     static String descreverEmpresa(ContaDeConsumo c) {
